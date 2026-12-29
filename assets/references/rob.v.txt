@@ -1,0 +1,100 @@
+`timescale 1ns / 1ps
+//////////////////////////////////////////////////////////////////////////////////
+// Company: 
+// Engineer: 
+// 
+// Create Date: 21.01.2026 20:44:25
+// Design Name: 
+// Module Name: rob
+// Project Name: 
+// Target Devices: 
+// Tool Versions: 
+// Description: 
+// 
+// Dependencies: 
+// 
+// Revision:
+// Revision 0.01 - File Created
+// Additional Comments:
+// 
+//////////////////////////////////////////////////////////////////////////////////
+module rob (
+    input  wire        clk,
+    input  wire        rst,
+    input  wire        alloc_en,
+    input  wire [4:0]  arch_rd,
+    input  wire [5:0]  phys_rd,
+    input  wire [5:0]  old_phys_rd,
+    input  wire        writes_rd,
+    output reg  [2:0]  alloc_tag,
+    output wire        rob_full,
+    output wire        rob_empty,
+    input  wire        wb_en,
+    input  wire [2:0]  wb_tag,
+    output reg         commit_en,
+    output reg  [4:0]  commit_arch_rd,
+    output reg  [5:0]  commit_phys_rd,
+    output reg         free_en,
+    output reg  [5:0]  free_phys_rd
+);
+
+    parameter ROB_SIZE = 8;
+    reg valid [0:ROB_SIZE-1];
+    reg ready [0:ROB_SIZE-1];
+    reg [4:0] arch_rd_q [0:ROB_SIZE-1];
+    reg [5:0] phys_rd_q [0:ROB_SIZE-1];
+    reg [5:0] old_phys_q[0:ROB_SIZE-1];
+    reg       wr_rd_q   [0:ROB_SIZE-1];
+    reg [2:0] head, tail;
+    reg [3:0] count;
+    integer i;
+    assign rob_full  = (count == ROB_SIZE);
+    assign rob_empty = (count == 0);
+    always @(posedge clk) begin
+        if (rst) begin
+            head <= 0; tail <= 0; count <= 0;
+            commit_en <= 0; free_en <= 0;
+            for (i = 0; i < ROB_SIZE; i = i + 1) begin
+                valid[i] <= 0;
+                ready[i] <= 0;
+            end
+        end else begin
+            commit_en <= 0;
+            free_en   <= 0;
+            if (valid[head] && ready[head]) begin
+                if (wr_rd_q[head] && arch_rd_q[head] != 0) begin
+                    commit_en <= 1;
+                    commit_arch_rd <= arch_rd_q[head];
+                    commit_phys_rd <= phys_rd_q[head];
+
+                    free_en <= 1;
+                    free_phys_rd <= old_phys_q[head];
+                end
+                valid[head] <= 0;
+                head <= head + 1;
+                count <= count - 1;
+            end
+
+    
+            if (wb_en)
+                ready[wb_tag] <= 1;
+
+            if (alloc_en && !rob_full) begin
+                valid[tail] <= 1;
+                ready[tail] <= 0;
+                arch_rd_q[tail] <= arch_rd;
+                phys_rd_q[tail] <= phys_rd;
+                old_phys_q[tail] <= old_phys_rd;
+                wr_rd_q[tail] <= writes_rd;
+                alloc_tag <= tail;
+                tail <= tail + 1;
+                count <= count + 1;
+            end
+        end
+    end
+endmodule
+
+
+
+
+

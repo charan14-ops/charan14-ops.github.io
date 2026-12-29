@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090a0b">
+<title>Sai Charan — VLSI Design, RTL &amp; Sensors</title>
+<meta name="description" content="Engineering portfolio of Sai Charan from IIITDM Kancheepuram. Explore laser-induced graphene electrodes, an out-of-order RISC-V backend, a CMOS op-amp and embedded prototypes.">
+<link rel="icon" href="assets/sc.svg">
+<link rel="preload" as="font" href="assets/fonts/sora.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/die.png">
+<link rel="stylesheet" href="style.css?v=2">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash)document.documentElement.classList.add('boot');setTimeout(()=>document.documentElement.classList.remove('boot'),1750)</script>
+<link rel="stylesheet" href="details.css?v=5"></head>
+<body>
+<a href="#main" class="sr skip">Skip to content</a>
+<header>
+ <div class="wrap head">
+  <a class="brand" href="#home" aria-label="Sai Charan home"><img width="53" height="33" src="assets/sc.svg" alt=""><span>Sai Charan</span></a>
+  <nav id="nav" aria-label="Main"><a href="#home" class="active">Home</a><button data-about>About</button><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a></nav>
+  <div class="actions"><a class="btn small" href="#contact"><span data-icon="mail"></span>Contact</a><button class="menu" aria-label="Show navigation" aria-expanded="false" aria-controls="nav" data-icon="menu"></button></div>
+ </div>
+</header>
+<main id="main">
+<section class="hero" id="home" aria-label="Introduction">
+ <div class="wrap hero-in">
+  <div class="intro">
+   <div class="eyebrow"><svg class="pulse" viewBox="0 0 52 18" aria-hidden="true"><path d="M0 10H8V3H16V15H24V3H32V15H40V10H52"/></svg>Electronics Engineer</div>
+   <h1><span>SAI</span> <span>CHARAN<i>.</i></span></h1>
+   <div class="specialties">VLSI design <b>·</b> RTL <b>·</b> Sensors <b>·</b> Embedded</div>
+   <p>I’m an ECE engineer from IIITDM Kancheepuram. I write RTL in Verilog, design CMOS circuits and build sensor prototypes.</p>
+   <div class="actions"><a href="#projects" class="btn primary"><span data-icon="grid"></span>View projects</a><a href="Sai-Charan-Resume.pdf" class="btn" download><span data-icon="file"></span>Resume</a></div>
+  </div>
+  <div class="map" role="group" aria-label="Interactive chip floorplan">
+   <div class="die">
+    <img class="silicon" src="assets/die.png" width="1254" height="1254" alt="Illustration of a copper and silicon processor die with four selectable areas" fetchpriority="high">
+    <svg class="routes" viewBox="0 0 1254 1254" aria-hidden="true">
+     <g class="signals"><path d="M0 831H67L155 743"/><path d="M950 0L783 145H724"/><path d="M1254 428H1140L1096 466"/><path d="M1103 1254L966 1118V1058L863 957"/><path d="M63 0L365 268"/><path d="M312 1254L426 1140V1067L481 1012"/></g>
+     <g class="areas"><path d="M325 377L433 294L496 355L395 441Z"/><path d="M726 505L886 367L1045 503L886 645Z"/><path d="M301 669L440 568L565 682L425 803Z"/><path d="M736 675L785 629L871 703L820 746Z"/></g>
+    </svg>
+    <div class="tap t1"><button data-about>About</button></div>
+    <div class="tap t2"><a href="#projects">Projects</a></div>
+    <div class="tap t3"><a href="#experience">Experience</a></div>
+    <div class="tap t4"><a href="#skills">Skills</a></div>
+   </div>
+  </div>
+  <div class="base">
+    <a href="#projects" class="scroll"><span class="mouse"></span>Scroll to explore</a>
+    <button id="motion" aria-label="Pause motion"><span data-icon="pause"></span><span>Pause motion</span></button>
+  </div>
+  <div class="startup"><svg viewBox="0 0 600 260" preserveAspectRatio="none" aria-hidden="true"><path d="M600 22H490L430 82H150L110 122H0M600 36H502L440 98H254L220 132H0M600 198H517L450 131H362L295 198H0M600 207H513L446 140H370L296 214H0"/></svg><span>CLK <i></i> RESET</span><button id="skipBoot">Skip intro</button></div>
+ </div>
+</section>
+<section class="wrap block" id="projects">
+ <div class="section-head"><div class="eyebrow"><span class="mark"></span>Portfolio</div><h2>Selected projects<i>.</i></h2></div>
+ <article class="feature">
+   <div class="feature-copy">
+    <div class="eyebrow"><span data-icon="star"></span>Featured project · LIG electrodes</div>
+    <h3>Graphene, written <br>with a laser.</h3>
+    <p>I used a CO₂ laser to make flexible graphene electrodes. Treating the finished electrodes with UV/ozone raised their mean electroactive surface area by 78% compared with untreated samples.</p>
+    <div class="meta">B.Tech project <b>·</b> 2026</div>
+    <div class="actions study"><button class="btn primary" data-project="lig"><span data-icon="layers"></span>Explore case study</button><button class="secondary" data-project="lig" data-jump=".chartbox">CV curves</button><a class="secondary" href="LIG-Full-Report.pdf" target="_blank" rel="noopener">Full report</a></div>
+   </div>
+   <div class="lig-art" id="foil"></div>
+ </article>
+ <div class="project-grid" id="cards"></div>
+</section>
+<section class="wrap block" id="experience">
+ <div class="section-head"><div class="eyebrow"><span class="mark"></span>Project timeline</div><h2>Experience<i>.</i></h2></div>
+ <div class="timeline" id="timeline"></div>
+ <div class="timeline-detail" aria-live="polite" id="moment"></div>
+</section>
+<section class="wrap block" id="skills">
+ <div class="section-head"><div class="eyebrow"><span class="mark"></span>Toolbox</div><h2>Skills<i>.</i></h2></div>
+ <div id="skills-list"></div>
+</section>
+<section class="contact" id="contact">
+ <div class="wrap">
+  <div class="eyebrow"><svg class="pulse" viewBox="0 0 52 18" aria-hidden="true"><path d="M0 10H8V3H16V15H24V3H32V15H40V10H52"/></svg>Contact</div>
+  <h2>Let’s build something<i>.</i></h2>
+  <div class="email"><a href="mailto:saicharansangeetha14@gmail.com">saicharansangeetha14@gmail.com</a><button id="copy" aria-label="Copy email address" title="Copy email address" data-icon="copy"></button><span role="status" id="status"></span></div>
+  <div class="actions"><a class="btn" href="https://github.com/charan14-ops" target="_blank" rel="noopener"><span data-icon="github"></span>GitHub</a><a class="btn" href="https://www.linkedin.com/in/sai-charan-sangeetha-a98845259/" target="_blank" rel="noopener"><span data-icon="linkedin"></span>LinkedIn</a><a class="btn" href="Sai-Charan-Resume.pdf" download><span data-icon="file"></span>Download resume</a></div>
+  <footer><a href="#home" class="brand" aria-label="Return to the top"><img width="43" height="26" alt="" src="assets/sc.svg"></a><span>© 2026 Sai Charan</span><button data-credits>Sources &amp; credits</button><a href="#home">Back to top</a></footer>
+ </div>
+</section>
+</main>
+<dialog id="panel" aria-labelledby="panelTitle">
+ <div class="bar"><span class="eyebrow" id="panelType"></span><button class="circle" data-close aria-label="Close details" data-icon="close"></button></div>
+ <div class="panel-body"></div>
+</dialog>
+<dialog id="viewer" aria-labelledby="figureTitle">
+ <div class="bar"><span id="figureTitle"></span><button class="circle" data-close aria-label="Close viewer" data-icon="close"></button></div>
+ <div class="view-body"></div>
+</dialog>
+<script src="curves.js"></script><script src="references.js?v=2"></script><script src="art.js"></script><script src="app.js?v=5"></script>
+</body>
+</html>
+

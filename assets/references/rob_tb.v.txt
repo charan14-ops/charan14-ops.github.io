@@ -1,0 +1,161 @@
+`timescale 1ns / 1ps
+//////////////////////////////////////////////////////////////////////////////////
+// Company: 
+// Engineer: 
+// 
+// Create Date: 21.01.2026 22:19:08
+// Design Name: 
+// Module Name: rob_tb
+// Project Name: 
+// Target Devices: 
+// Tool Versions: 
+// Description: 
+// 
+// Dependencies: 
+// 
+// Revision:
+// Revision 0.01 - File Created
+// Additional Comments:
+// 
+//////////////////////////////////////////////////////////////////////////////////
+
+
+
+module rob_tb;
+
+
+
+
+    // ---------------- CLOCK / RESET ----------------
+    reg clk = 0;
+    reg rst = 1;
+    always #5 clk = ~clk;
+
+    // ---------------- INSTRUCTION INPUT ----------------
+    reg [31:0] inst;
+    reg        inst_valid;
+
+    // ---------------- FRONTEND ----------------
+    wire        rename_en;
+    wire [4:0]  arch_rs1, arch_rs2, arch_rd;
+    wire        writes_rd;
+
+    frontend FE (
+        .inst(inst),
+        .inst_valid(inst_valid),
+        .rename_en(rename_en),
+        .arch_rs1(arch_rs1),
+        .arch_rs2(arch_rs2),
+        .arch_rd(arch_rd),
+        .writes_rd(writes_rd)
+    );
+
+    // ---------------- FREE LIST ----------------
+    wire [5:0] new_pr;
+    wire [5:0] free_phys_rd;
+    wire        free_en;
+
+    free_list FL (
+        .clk(clk),
+        .rst(rst),
+        .alloc_en(rename_en),
+        .free_pr(new_pr),
+        .free_en(free_en),
+        .free_pr_in(free_phys_rd)
+    );
+
+    // ---------------- RAT ----------------
+    wire [5:0] phys_rs1, phys_rs2;
+    wire [5:0] old_pr;
+
+    ratt RAT (
+        .clk(clk),
+        .rst(rst),
+        .rename_en(rename_en),
+        .arch_rs1(arch_rs1),
+        .arch_rs2(arch_rs2),
+        .arch_rd(arch_rd),
+        .new_pr(new_pr),
+        .phys_rs1(phys_rs1),
+        .phys_rs2(phys_rs2),
+        .old_pr(old_pr),
+        .commit_en(commit_en),
+        .commit_arch_rd(commit_arch_rd),
+        .commit_phys_rd(commit_phys_rd)
+    );
+
+    // ---------------- ROB ----------------
+    wire [2:0] alloc_tag;
+    wire rob_full, rob_empty;
+
+    reg  wb_en;
+    reg  [2:0] wb_tag;
+
+    wire commit_en;
+    wire [4:0] commit_arch_rd;
+    wire [5:0] commit_phys_rd;
+
+    rob ROB (
+        .clk(clk),
+        .rst(rst),
+        .alloc_en(rename_en),
+        .arch_rd(arch_rd),
+        .phys_rd(new_pr),
+        .old_phys_rd(old_pr),
+        .writes_rd(writes_rd),
+        .alloc_tag(alloc_tag),
+        .rob_full(rob_full),
+        .rob_empty(rob_empty),
+        .wb_en(wb_en),
+        .wb_tag(wb_tag),
+        .commit_en(commit_en),
+        .commit_arch_rd(commit_arch_rd),
+        .commit_phys_rd(commit_phys_rd),
+        .free_en(free_en),
+        .free_phys_rd(free_phys_rd)
+    );
+
+  
+    initial begin
+        inst = 0;
+        inst_valid = 0;
+        wb_en = 0;
+        wb_tag = 0;
+
+        // Reset
+        #20 rst = 0;
+
+       
+        // ADD x1, x2, x3
+        #10 inst = 32'h003100B3;
+            inst_valid = 1;
+        #10 inst_valid = 0;
+
+        // ADD x1, x4, x5 (WAW hazard)
+        #20 inst = 32'h005200B3;
+            inst_valid = 1;
+        #10 inst_valid = 0;
+
+       
+        // BEQ x1, x2 (no rd write)
+        #20 inst = 32'h00208063;
+            inst_valid = 1;
+        #10 inst_valid = 0;
+
+     
+        #30 wb_en = 1; wb_tag = 3'd1;   // ADD x1 (new) finishes first
+        #10 wb_en = 0;
+
+        #20 wb_en = 1; wb_tag = 3'd0;   // ADD x1 (old) finishes later
+        #10 wb_en = 0;
+
+        #20 wb_en = 1; wb_tag = 3'd2;   // BEQ finishes last
+        #10 wb_en = 0;
+
+        #200;
+        $finish;
+    end
+
+endmodule
+
+
