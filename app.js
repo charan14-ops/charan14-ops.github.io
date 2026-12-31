@@ -91,7 +91,7 @@ function showAbout(){
  openPanel('About','Sai Charan',`<p class="lead">I’m an electronics and communication engineer from IIITDM Kancheepuram with a specialisation in VLSI.</p><p>I write RTL in Verilog and lay out CMOS circuits in Cadence Virtuoso. On the lab bench, I build embedded prototypes and test sensors. My B.Tech project brought these interests together in a flexible electrode small enough to fit on a strip of film.</p><div class="actions"><a class="btn primary" href="#projects" data-dismiss>${icon('grid')}View projects</a><a href="Sai-Charan-Resume.pdf" class="btn" download>${icon('file')}Resume</a></div>`);
 }
 const ref='assets/references/';
-const repo='https://github.com/charan14-ops/portfolio-references';
+const repo='https://github.com/saicharan-sangeetha/portfolio-references';
 const directories={core:'RISC-V',amp:'CMOS-op-amp',robot:'Bluetooth-robot'};
 const folders={pr:'RISC-V/Reorder-buffer',ma:'RISC-V/Pipeline',car:'Bluetooth-robot',ota:'CMOS-op-amp/SKY130',cad:'CMOS-op-amp/Cadence-Virtuoso'};
 const copyURL=(src,file)=>repo+'/blob/main/'+folders[src]+'/'+(file==='robot.ino'?'Arduino-Multifunctional-Car/Arduino-Multifunctional-Car.ino':file);
